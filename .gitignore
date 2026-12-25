@@ -43,3 +43,10 @@ __pycache__/
 venv/
 .DS_Store
 Thumbs.db
+
+# iOS generated / downloaded build artifacts
+ios/AppResources/
+ios/Python.xcframework/
+ios/AGYTavern.xcodeproj/
+ios/build/
+*.ipa

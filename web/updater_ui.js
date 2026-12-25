@@ -103,7 +103,14 @@
     return '<pre style="white-space:pre-wrap;font-size:12.5px;line-height:1.6;">' + _esc(raw) + "</pre>";
   }
 
+  function isIOSEnv() {
+    if (typeof window !== "undefined" && window.AgyIOS === true) return true;
+    var ua = (typeof navigator !== "undefined" && navigator.userAgent) ? String(navigator.userAgent) : "";
+    return /iPhone|iPad|iPod/i.test(ua) && !/Android/i.test(ua);
+  }
+
   function isAndroidEnv() {
+    if (isIOSEnv()) return false;
     if (typeof window !== "undefined" && (window.AgyAndroid || window.AndroidBridge)) return true;
     if (_UPDATE_INFO && _UPDATE_INFO.is_android) return true;
     var ua = (typeof navigator !== "undefined" && navigator.userAgent) ? String(navigator.userAgent) : "";
@@ -145,13 +152,16 @@
     var hasUpd = !!_UPDATE_INFO.has_update;
     var latest = _UPDATE_INFO.latest_version || curVer;
     var onAndroid = isAndroidEnv();
+    var onIOS = isIOSEnv();
     var apkUrl = _getBestApkUrl();
     var apkDirect = String(_UPDATE_INFO.apk_download_url || "");
     var rawBytes = onAndroid ? (_UPDATE_INFO.apk_asset_size || _UPDATE_INFO.asset_size) : _UPDATE_INFO.asset_size;
     var sizeMb = rawBytes ? ((rawBytes / 1048576).toFixed(2) + " MB") : "";
-    var bannerHint = onAndroid
-      ? "检测到 Android 客户端：请直接下载最新固定签名版 APK 覆盖安装，无需卸载，100% 保留全部存档、人设与配置。"
-      : "更新会自动走国内镜像加速并跳过你的存档、API 密钥、头像、壁纸与自建角色卡。";
+    var bannerHint = onIOS
+      ? "检测到 iOS 客户端：请前往 GitHub Actions 下载新版未签名 IPA 并重新自签安装；App 内存档与配置会自动保留。"
+      : (onAndroid
+        ? "检测到 Android 客户端：请直接下载最新固定签名版 APK 覆盖安装，无需卸载，100% 保留全部存档、人设与配置。"
+        : "更新会自动走国内镜像加速并跳过你的存档、API 密钥、头像、壁纸与自建角色卡。");
     var bannerHtml = hasUpd
       ? '<div style="padding:10px 12px;border-radius:10px;background:rgba(124,92,255,0.14);border:1px solid var(--accent);margin-bottom:10px;">' +
         '<strong>🎉 发现新版本 v' + _esc(latest) + "</strong>" +
@@ -191,7 +201,7 @@
       : "";
 
     var backupsHtml = "";
-    if (!onAndroid) {
+    if (!onAndroid && !onIOS) {
       var listItems = "";
       if (!_UPDATE_BACKUPS_LOADED) {
         listItems = '<div class="meta-text" style="font-size:11.5px;">正在加载最近源码备份…</div>';
@@ -236,7 +246,9 @@
       '<div id="updateApplyStatus" class="meta-text" style="margin-top:8px;font-size:12px;"></div>';
 
     if (applyBtn) {
-      if (onAndroid) {
+      if (onIOS) {
+        applyBtn.style.display = "none";
+      } else if (onAndroid) {
         applyBtn.style.display = (hasUpd && (apkUrl || _UPDATE_INFO.release_url)) ? "" : "none";
         applyBtn.disabled = false;
         applyBtn.textContent = apkUrl ? "📱 下载新版 APK 覆盖安装" : "🔗 前往 Release 下载 APK";
@@ -387,6 +399,10 @@
 
   async function applyHotUpdateNow() {
     if (_UPDATE_APPLYING) return;
+    if (isIOSEnv()) {
+      if (typeof toast === "function") toast("iOS 版请下载最新未签名 IPA 并重新自签安装，App 内存档会自动保留");
+      return;
+    }
     if (isAndroidEnv()) {
       var targetUrl = _getBestApkUrl() || (_UPDATE_INFO && _UPDATE_INFO.release_url) || "";
       if (!targetUrl) {
