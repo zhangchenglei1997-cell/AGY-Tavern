@@ -3,8 +3,8 @@
 #
 # Resolution order for the version tag:
 #   1. IOS_VERSION_TAG environment variable
-#   2. First positional argument (e.g. v0.8.1)
-#   3. Default v0.8.1
+#   2. First positional argument (e.g. v0.8.2)
+#   3. Default v0.8.2
 #
 # The script may be invoked from the repository root or from ios/; all paths
 # are anchored on the script location.
@@ -50,7 +50,7 @@ if ! find "$APP_PATH" -maxdepth 4 \
 fi
 
 # --- Version tag resolution -------------------------------------------------
-TAG="${IOS_VERSION_TAG:-${1:-v0.8.1}}"
+TAG="${IOS_VERSION_TAG:-${1:-v0.8.2}}"
 case "$TAG" in v*) ;; *) TAG="v${TAG}" ;; esac
 IPA_NAME="AGY-Tavern_${TAG}_iOS_unsigned.ipa"
 IPA_PATH="$REPO_ROOT/$IPA_NAME"

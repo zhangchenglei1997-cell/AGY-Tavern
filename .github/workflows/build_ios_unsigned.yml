@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version tag for the IPA (e.g. v0.8.1); empty = auto-resolve (tag ref or default v0.8.1)"
+        description: "Version tag for the IPA (e.g. v0.8.2); empty = auto-resolve (tag ref or default v0.8.2)"
         required: false
         default: ""
         type: string
@@ -116,9 +116,9 @@ jobs:
           elif [[ "${GITHUB_REF_NAME:-}" == v* ]]; then
             TAG="${GITHUB_REF_NAME}"
           else
-            TAG="v0.8.1"
+            TAG="v0.8.2"
           fi
-          # Normalize: a bare "0.8.1" becomes "v0.8.1"
+          # Normalize: a bare "0.8.2" becomes "v0.8.2"
           case "$TAG" in v*) ;; *) TAG="v${TAG}" ;; esac
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "IOS_VERSION_TAG=$TAG" >> "$GITHUB_ENV"

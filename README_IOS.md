@@ -4,7 +4,7 @@
 
 - **后端 100% 复用**：iOS 端不重写业务逻辑，仍然运行仓库根目录的纯 Python 后端（`web_ui.py`、`tavern.py`、`core/`、`routes/`、`web/`），通过嵌入式 Python 3.11 解释器在设备本地启动 HTTP 服务（默认优先 8765，被占用时向上扫描），WKWebView 加载 `http://127.0.0.1:<端口>/m`。
 - **与 Android 版功能对齐**：角色卡 / 世界书 / 会话存档 / 阅读器 / 视觉小说工作台 / 原生 TTS / 局域网伴侣等能力随后端版本同步；两端共用同一套 Web 前端（`web/`），JS 侧通过桥接对象调用原生能力，iOS 桥接垫片与 Android 的 `AgyAndroid` 方法名一一对应。
-- **产物形态**：CI 输出**未签名 IPA**（`AGY-Tavern_v0.8.1_iOS_unsigned.ipa`，打 `v*` 标签时按标签命名），需自行签名后安装到真机；工程不依赖任何已签名的企业证书。
+- **产物形态**：CI 输出**未签名 IPA**（`AGY-Tavern_v0.8.2_iOS_unsigned.ipa`，打 `v*` 标签时按标签命名），需自行签名后安装到真机；工程不依赖任何已签名的企业证书。
 
 > 基础信息：Bundle ID `com.agytavern.ios`；部署目标 iOS 15.0；架构 arm64（iPhone 真机）；工程由 XcodeGen 从 `ios/project.yml` 生成；`Python.xcframework`（Python-Apple-support 3.11-b16）由 CI 在构建时下载，不纳入源码仓库。
 
@@ -98,7 +98,7 @@ AGY-Tavern/
    bash ios/scripts/package_ipa.sh
    ```
 
-   脚本按 `Payload/AGYTavern.app` 结构压缩，输出形如 `AGY-Tavern_v0.8.1_iOS_unsigned.ipa` 的未签名包（可通过 `IOS_VERSION_TAG` 或第一个参数覆盖版本标签）。
+   脚本按 `Payload/AGYTavern.app` 结构压缩，输出形如 `AGY-Tavern_v0.8.2_iOS_unsigned.ipa` 的未签名包（可通过 `IOS_VERSION_TAG` 或第一个参数覆盖版本标签）。
 
 > 本地排查可先跑静态校验：`python3 ios/scripts/check_ios_project.py`；再跑运行时冒烟：`python3 ios/scripts/smoke_python_runtime.py`。
 
@@ -108,7 +108,7 @@ AGY-Tavern/
 
 - **触发方式**：
   - 手动触发：仓库 → **Actions** → **Build iOS IPA (unsigned)** → **Run workflow**；
-  - 打标签：推送 `v*` 格式标签（如 `v0.8.1`）时自动构建并把 IPA 附到对应 Release。
+  - 打标签：推送 `v*` 格式标签（如 `v0.8.2`）时自动构建并把 IPA 附到对应 Release。
 - **主要步骤**（与工作流文件一一对应）：
   1. 检出代码；`actions/setup-python@v5` 准备 Python 3.11；
   2. 运行 `stage_sources.py` 暂存后端源码 / 前端 / 数据种子；
@@ -117,7 +117,7 @@ AGY-Tavern/
   5. `xcodegen generate` 生成工程；`xcodebuild` 以 `CODE_SIGNING_ALLOWED=NO` 编译未签名 Release；
   6. `package_ipa.sh` 打包未签名 IPA；
   7. `actions/upload-artifact` 上传构建产物；标签推送时通过 `softprops/action-gh-release@v2` 附到 Release（条件：`startsWith(github.ref, 'refs/tags/v')`）。
-- **产物命名**：手动构建且未填写版本时默认为 `AGY-Tavern_v0.8.1_iOS_unsigned.ipa`；标签发布时保留标签名（如 `v0.8.1` → `AGY-Tavern_v0.8.1_iOS_unsigned.ipa`）。
+- **产物命名**：手动构建且未填写版本时默认为 `AGY-Tavern_v0.8.2_iOS_unsigned.ipa`；标签发布时保留标签名（如 `v0.8.2` → `AGY-Tavern_v0.8.2_iOS_unsigned.ipa`）。
 
 ---
 
