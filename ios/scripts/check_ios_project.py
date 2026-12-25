@@ -343,7 +343,7 @@ def check_workflow(repo: Path, rep: Reporter) -> None:
         else:
             rep.fail(f"工作流缺少 {label}（期望：{note}）")
 
-    check("运行环境 macos-15", r"runs-on:\s*['\"]?macos-15['\"]?", "macos-15")
+    check("运行环境 macos-26", r"runs-on:\s*['\"]?macos-26['\"]?", "macos-26")
     check("手动触发 workflow_dispatch", r"workflow_dispatch", "Actions 手动触发")
     check("标签触发 v*", r"tags:\s*\n?\s*-\s*['\"]v\*['\"]", "push tags v*")
     check("setup-python 动作", r"actions/setup-python", "setup-python@v5")

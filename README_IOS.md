@@ -41,7 +41,7 @@ AGY-Tavern/
 │       ├── app_packages/                     # pip --target 安装的第三方纯 Python 包（不随 stage_sources.py 清理）
 │       └── agy_tavern/                       # web/ 前端资源 + data/ 默认数据种子
 └── .github/workflows/
-    └── build_ios_unsigned.yml                # GitHub Actions：macos-15 构建未签名 IPA 并归档 / 发 Release
+    └── build_ios_unsigned.yml                # GitHub Actions：macos-26 构建未签名 IPA 并归档 / 发 Release
 ```
 
 ---
@@ -104,7 +104,7 @@ AGY-Tavern/
 
 ### 2.2 CI 构建（GitHub Actions，无需本地 macOS）
 
-工作流：`.github/workflows/build_ios_unsigned.yml`，运行环境 `macos-15`。
+工作流：`.github/workflows/build_ios_unsigned.yml`，运行环境 `macos-26`。
 
 - **触发方式**：
   - 手动触发：仓库 → **Actions** → **Build iOS IPA (unsigned)** → **Run workflow**；
